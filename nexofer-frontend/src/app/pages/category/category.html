@@ -1,0 +1,101 @@
+<p-toast/>
+<p-toolbar styleClass="mb-6">
+    <ng-template #start>
+        <p-button label="Nuevo" icon="pi pi-plus" (click)="openNew()" severity="secondary" class="mr-2" />
+    </ng-template>
+</p-toolbar>
+<p-table
+    #dt
+    [value]="category()"
+    [rows]="10"
+    [paginator]="true"
+    [tableStyle]="{ 'min-width': '75rem' }"
+    [rowHover]="true"
+    dataKey="id"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} categoria"
+    [showCurrentPageReport]="true"
+    [rowsPerPageOptions]="[10, 20, 30]"
+>
+    <ng-template #header>
+        <tr>
+            <th pSortableColumn="name">
+                Nombre
+                <p-sortIcon field="name" />
+            </th>
+            <th pSortableColumn="code">
+                Código
+                <p-sortIcon field="code" />
+            </th>
+            <th pSortableColumn="description">
+                Descripción
+                <p-sortIcon field="description" />
+            </th>
+            <th pSortableColumn="isActive" >
+                Estado
+                <p-sortIcon field="isActive" />
+            </th>
+            <th style="min-width: 10rem"></th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-category>
+        <tr>
+            <td>{{ category.name }}</td>
+            <td>{{ category.code }}</td>
+            <td>{{ category.description }}</td>
+            <td><p-tag [value]="category.isActive ? 'ACTIVO' : 'INACTIVO'" [severity]="getSeverity(category.isActive)"></p-tag></td>
+            <td>
+                <p-button icon="pi pi-check" severity="help" [rounded]="true" [outlined]="true" pTooltip="Eliminar" tooltipPosition="top" />
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="5">
+                <div class="flex flex-col items-center">
+                    <span>Comienza agregando tu primer categoria para tu producto.</span><br>
+                    <span>Oprime el botón "+ Nuevo"</span>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+<form [formGroup]="categoryForm">
+    <p-dialog
+        [(visible)]="categoryDialog"
+        [style]="{ width: '900px', maxHeight: '90vh' }"
+        [maximizable]="true"
+        [header]="'Detalle de la categoria'"
+        [modal]="true"
+        [contentStyle]="{ overflow: 'auto', maxHeight: '70vh' }"
+    >
+    <ng-template #content>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="name" class="block font-bold mb-2">Nombre de la categoria <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="name" formControlName="name" placeholder="Ingrese el nombre de la categoria" required fluid />
+                @if (isValidField('name')) {
+                    <small class="text-red-500">{{ getErrors('name') }}</small>
+                }
+            </div>
+            <div>
+                <label for="code" class="block font-bold mb-2">Código <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="code" formControlName="code" placeholder="Ingrese el código de la categoria" required fluid />
+                @if (isValidField('code')) {
+                    <small class="text-red-500">{{ getErrors('code') }}</small>
+                }
+            </div>
+            <div>
+                <label for="description" class="block font-bold mb-2">Descripción </label>
+                <textarea class="w-full" pTextarea formControlName="description" placeholder="Ej: " [autoResize]="true" rows="5"></textarea>
+                @if (isValidField('description')) {
+                    <small class="text-red-500">{{ getErrors('description') }}</small>
+                }
+            </div>
+        </div>
+    </ng-template>
+    <ng-template #footer>
+        <p-button label="Cancelar" icon="pi pi-times" (onClick)="hideDialog();" />
+        <p-button label="Guardar" icon="pi pi-check" (onClick)="saveCategory();"/>
+    </ng-template>
+    </p-dialog>
+</form>

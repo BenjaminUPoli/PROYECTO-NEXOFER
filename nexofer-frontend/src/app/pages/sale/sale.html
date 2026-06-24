@@ -1,0 +1,95 @@
+<div class="grid grid-cols-3 gap-4 h-[calc(90vh-90px)] overflow-hidden">
+    <div class="col-span-2 flex flex-col gap-5 h-full overflow-hidden">
+        <div class="flex flex-row justify-between gap-3 shrink-0">
+            <div class="w-full">
+                <p-inputgroup>
+                    <button pButton icon="pi pi-search" [class.selected-button]="searchMode === 'name'" (click)="searchMode = 'name'"></button>
+                    <button pButton icon="pi pi-barcode" [class.selected-button]="searchMode === 'barcode'" (click)="searchMode = 'barcode'"></button>
+                    <input pInputText type="text" placeholder="Buscar productos" />
+                </p-inputgroup>
+            </div>
+            <div>
+                <p-button>
+                    <lucide-icon [name]="icons.PackagePlus" [size]="17"></lucide-icon>
+                </p-button>
+            </div> 
+        </div>
+        <div class="grid grid-cols-4 gap-8 flex-1 content-start overflow-y-auto pr-2 items-start">
+            @for(item of items; track $index){
+            <p-card class="cursor-pointer">
+                <div class="flex flex-col items-center gap-3">
+                    <lucide-icon [name]="icons.Package" [size]="50"></lucide-icon>
+                    <span class="font-semibold text-[16px]">Nombre</span>
+                    <span class="text-[14px]">Stock Disponible</span>
+                    <span class="font-bold text-[18px]">Precio Actual</span>
+                </div>
+            </p-card>
+            }@empty{
+                <div class="col-span-4 flex justify-center">
+                    <p-card class="max-w-[230px]">
+                        <div class="flex flex-col items-center gap-4">
+                            <lucide-icon [name]="icons.PackagePlus" [size]="64" class="text-primary" ></lucide-icon>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-center font-semibold text-lg">Aún no tienes productos</span>
+                                <p class="text-center text-color-secondary">Comienza agregando tu primer producto para poder gestionar inventario y realizar ventas.</p>
+                                <small class="text-center text-color-secondary">
+                                    Haz click en el botón <strong>Con el mismo icono</strong> para empezar.
+                                </small>
+                            </div>
+                        </div>
+                    </p-card>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="card flex flex-col gap-4  h-full overflow-hidden">
+        <span class="font-bold text-[18px]">Factura de venta</span>
+        <div class="flex flex-col gap-1 w-full">
+            <span>Cliente</span>
+            <div class="flex justify-between gap-3">
+                <p-select
+                    id="client"
+                    optionLabel="name"
+                    optionValue="id"
+                    class="w-full"
+                    [showClear]="true"
+                    placeholder="Seleccione un cliente"
+                    [filter]="true"
+                    [appendTo]="'body'"
+                >
+                </p-select>
+                <p-button icon="pi pi-user-plus" />
+            </div>
+        </div>
+        <p-divider />
+        <div class="flex-1 overflow-y-auto">
+            <div class="flex flex-col gap-3">
+               <div class="flex flex-col gap-2 items-center justify-center h-full p-8">
+                    <lucide-icon [name]="icons.ShoppingBasket" [size]="50"></lucide-icon>
+                    <span class="text-center text-[16px]">Aquí verás los productos que elijas en tu próxima venta.</span>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col gap-3 pt-3 shrink-0">
+            <div class="flex gap-3">
+                <div class="flex-1">
+                    <p-button fluid>
+                        <span class="flex justify-between w-full">
+                            <span class="font-semibold">Vender</span>
+                            <small class="text-sm">$0</small>
+                        </span>
+                    </p-button>
+                </div>
+                <p-button icon="pi pi-file" />
+            </div>
+            <div class="flex-1">
+                <p-button fluid>
+                    <span class="flex justify-between w-full">
+                        <span class="font-semibold">0 Productos</span>
+                        <span>Cancelar</span>
+                    </span>
+                </p-button>
+            </div>
+        </div>        
+    </div>
+</div>

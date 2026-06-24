@@ -1,0 +1,23 @@
+<div class="card mb-8!">
+    <div class="font-semibold text-xl mb-4">Actividad Reciente</div>
+    <p-timeline [value]="activities" styleClass="custom-timeline">
+        <ng-template pTemplate="marker" let-item>
+            <div
+                class="timeline-marker"
+                [style.background-color]="item.color">
+                <lucide-icon [name]="item.icon" [size]="20"></lucide-icon>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="content" let-item>
+            <div class="timeline-content">
+                <div class="timeline-header">
+                    <span class="title">{{ item.title }}</span>
+                    <span class="time">{{ item.time }}</span>
+                </div>
+                <p class="description">
+                    {{ item.description }}
+                </p>
+            </div>
+        </ng-template>
+    </p-timeline>
+</div>

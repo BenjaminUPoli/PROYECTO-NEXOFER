@@ -1,0 +1,39 @@
+services:
+  # 1. BASE DE DATOS
+  db:
+    image: postgres:14.3
+    restart: always
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_DB=nexofer_db
+      - POSTGRES_USER=postgres
+    container_name: nexofer-postgres-db
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+
+  # 2. TU BACKEND (NODE.JS)
+  api:
+    container_name: nexofer-backend-api
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=mi_contraseña_secreta_123
+      - DB_NAME=nexofer_db
+    depends_on:
+      - db
+
+  # 3. TU FRONTEND (ANGULAR)
+  frontend:
+    container_name: mi-contenedor-angular-completo
+    build:
+      context: ../nexofer-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - api

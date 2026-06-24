@@ -1,0 +1,158 @@
+<p-toast/>
+<p-toolbar styleClass="mb-6">
+    <ng-template #start>
+        <p-button label="Nuevo" (click)="openNew()" icon="pi pi-plus" severity="secondary" class="mr-2" />
+    </ng-template>
+</p-toolbar>
+<p-table
+    #dt
+    [value]="supplier()"
+    [rows]="10"
+    [paginator]="true"
+    [tableStyle]="{ 'min-width': '75rem' }"
+    [rowHover]="true"
+    dataKey="id"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} proveedores"
+    [showCurrentPageReport]="true"
+    [rowsPerPageOptions]="[10, 20, 30]"
+>
+    <ng-template #header>
+        <tr>
+            <th pSortableColumn="nit">
+                Nit
+                <p-sortIcon field="nit" />
+            </th>
+            <th pSortableColumn="company_name">
+                Nombre de la empresa
+                <p-sortIcon field="company_name" />
+            </th>
+            <th pSortableColumn="contact_name">
+                Nombre del contacto
+                <p-sortIcon field="contact_name" />
+            </th>
+            <th pSortableColumn="telephone">
+                Teléfono
+                <p-sortIcon field="telephone" />
+            </th>
+            <th pSortableColumn="email">
+                Correo electrónico
+                <p-sortIcon field="email" />
+            </th>
+            <th pSortableColumn="addres">
+                Dirección
+                <p-sortIcon field="addres " />
+            </th>
+            <th pSortableColumn="isActive" >
+                Estado
+                <p-sortIcon field="isActive" />
+            </th>
+            <th style="min-width: 10rem"></th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-supplier>
+        <tr>
+            <td>{{ supplier.nit }}</td>
+            <td>{{ supplier.company_name }}</td>
+            <td>{{ supplier.contact_name }}</td>
+            <td>{{ supplier.telephone }}</td>
+            <td>{{ supplier.email }}</td>
+            <td>{{ supplier.addres }}</td>
+            <td>
+                <p-tag [value]="supplier.isActive ? 'ACTIVO' : 'INACTIVO'" [severity]="getSeverity(supplier.isActive)"></p-tag>
+            </td>
+            <td>
+                <div class="flex flex-row gap-3">
+                    <p-button icon="pi pi-pencil" (click)="openEdit(supplier)" severity="warn" [rounded]="true" [outlined]="true" pTooltip="Eliminar" tooltipPosition="top" />
+                    <p-button (click)="changeSupplier(supplier.id)" [icon]="supplier.isActive ? 'pi pi-ban' : 'pi pi-check-circle'" [severity]="supplier.isActive ? 'danger' : 'success'" [rounded]="true" [outlined]="true" [pTooltip]="supplier.isActive ? 'Deshabilitar' : 'Habilitar'" tooltipPosition="top" />
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="9">
+                <div class="flex flex-col items-center gap-2">
+                    <span>No hay proveedores registrados</span>
+                    <span>Agrega tu primer proveedor para comenzar a gestionar las compras y el abastecimiento de productos.</span>
+                    <span>Oprime el botón "+ Nuevo"</span>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+<form [formGroup]="supplierForm">
+    <p-dialog
+        [(visible)]="supplierDialog"
+        [style]="{ width: '900px', maxHeight: '90vh' }"
+        [maximizable]="true"
+        [header]="'Detalle del proveedor'"
+        [modal]="true"
+        [contentStyle]="{ overflow: 'auto', maxHeight: '70vh' }"
+    >
+    <ng-template #content>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="code" class="block font-bold mb-2">Nit <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="code" formControlName="nit" placeholder="Ingrese el nit" required fluid />
+                @if (isValidField('nit')) {
+                    <small class="text-red-500">{{ getErrors('nit') }}</small>
+                }<br>
+                @if (supplierForm.get('nit')?.errors?.['pattern']) {
+                    <small class="text-red-500">
+                        {{ 'Debe contener números' }}
+                    </small>
+                }
+            </div>
+            <div>
+                <label for="company_name" class="block font-bold mb-2">Nombre de la empresa <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="company_name" formControlName="company_name" placeholder="Ingrese el nombre de la empresa" required fluid />
+                @if (isValidField('company_name')) {
+                    <small class="text-red-500">{{ getErrors('company_name') }}</small>
+                }
+            </div>
+            <div>
+                <label for="contact_name" class="block font-bold mb-2">Nombre de contacto <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="contact_name" formControlName="contact_name" placeholder="Ingrese el nombre del contacto" required fluid />
+                @if (isValidField('contact_name')) {
+                    <small class="text-red-500">{{ getErrors('contact_name') }}</small>
+                }
+            </div>
+            <div>
+                <label for="telephone" class="block font-bold mb-2">Telefono <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="telephone" formControlName="telephone" placeholder="Ingrese el telefono" required fluid />
+                @if (isValidField('telephone')) {
+                    <small class="text-red-500">{{ getErrors('telephone') }}</small>
+                }<br>
+                @if (supplierForm.get('telephone')?.errors?.['pattern']) {
+                    <small class="text-red-500">
+                        {{ 'Debe contener números' }}
+                    </small>
+                }
+            </div>
+            <div>
+                <label for="email" class="block font-bold mb-2">Correo <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="email" formControlName="email" placeholder="Ingrese correo" required fluid />
+                @if (isValidField('email')) {
+                    <small class="text-red-500">{{ getErrors('email') }}</small>
+                } 
+                @if (supplierForm.get('email')?.errors?.['pattern']) {
+                    <small class="text-red-500">
+                        {{ 'Debe tener estructura de correo' }}
+                    </small>
+                }
+            </div>
+            <div>
+                <label for="addres" class="block font-bold mb-2">Dirección<span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="addres" formControlName="addres" placeholder="Ingrese dirección" required fluid />
+                @if (isValidField('addres')) {
+                    <small class="text-red-500">{{ getErrors('addres') }}</small>
+                } 
+            </div>
+        </div>
+    </ng-template>
+    <ng-template #footer>
+        <p-button label="Cancelar" icon="pi pi-times" (onClick)="hideDialog();" />
+        <p-button label="Guardar" icon="pi pi-check" (onClick)="saveSupplier();"/>
+    </ng-template>
+    </p-dialog>
+</form>

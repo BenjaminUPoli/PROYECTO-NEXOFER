@@ -1,0 +1,173 @@
+<p-toast/>
+<p-toolbar styleClass="mb-6">
+    <ng-template #start>
+        <p-button label="Nuevo" (click)="openNew();" icon="pi pi-plus" severity="secondary" class="mr-2" />
+    </ng-template>
+</p-toolbar>
+<p-table
+    #dt
+    [rows]="10"
+    [paginator]="true"
+    [tableStyle]="{ 'min-width': '75rem' }"
+    [rowHover]="true"
+    dataKey="id"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} compras"
+    [showCurrentPageReport]="true"
+    [rowsPerPageOptions]="[10, 20, 30]"
+>
+    <ng-template #header>
+        <tr>
+            <th pSortableColumn="" >
+                Proveedor
+                <p-sortIcon field="" />
+            </th>
+            <th pSortableColumn="" >
+                Producto
+                <p-sortIcon field="" />
+            </th>
+            <th pSortableColumn="" >
+                Cantidad
+                <p-sortIcon field="" />
+            </th>
+            <th pSortableColumn="" >
+                Precio
+                <p-sortIcon field="" />
+            </th>
+            <th pSortableColumn="" >
+                Total
+                <p-sortIcon field="" />
+            </th>
+            <th pSortableColumn="">
+                Fecha
+                <p-sortIcon field="" />
+            </th>
+            <th pSortableColumn="isActive" >
+                Estado
+                <p-sortIcon field="isActive" />
+            </th>
+            <th style="min-width: 10rem"></th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-user>
+        <tr></tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="8">
+                <div class="flex flex-col items-center">
+                    <span>Comienza agregando tu primera compra para gestionar el inventario de tu ferretería.</span><br>
+                    <span>Oprime el botón "+ Nuevo"</span>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+<form [formGroup]="purchaseForm">
+    <p-dialog
+        [(visible)]="purchaseDialog"
+        [style]="{ width: '900px', maxHeight: '90vh' }"
+        [maximizable]="true"
+        [header]="'Detalle de la compra'"
+        [modal]="true"
+        [contentStyle]="{ overflow: 'auto', maxHeight: '70vh' }"
+    >
+    <ng-template #content>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="supplier_id" class="block font-bold mb-2">Proveedor <span class="text-red-500">*</span></label>
+                <p-select
+                    id="supplier_id"
+                    formControlName="supplier_id"
+                    optionLabel="name"
+                    optionValue="id"
+                    class="w-full"
+                    [showClear]="true"
+                    placeholder="Seleccione un proveedor"
+                    [filter]="true"
+                    [appendTo]="'body'"
+                >
+                </p-select>
+                @if (isValidField('supplier_id')) {
+                    <small class="text-red-500">{{ getErrors('supplier_id') }}</small>
+                }
+            </div>
+            <div>
+                <label for="product" class="block font-bold mb-2">Producto <span class="text-red-500">*</span></label>
+                <p-select
+                    id="product"
+                    formControlName="product"
+                    optionLabel="name"
+                    optionValue="id"
+                    class="w-full"
+                    [showClear]="true"
+                    placeholder="Seleccione un producto"
+                    [filter]="true"
+                    [appendTo]="'body'"
+                >
+                </p-select>
+                @if (isValidField('product')) {
+                    <small class="text-red-500">{{ getErrors('product') }}</small>
+                }
+            </div>
+            <div>
+                <label for="category_id" class="block font-bold mb-2">Categoria <span class="text-red-500">*</span></label>
+                <p-select
+                    id="category_id"
+                    [options]="category()"
+                    formControlName="category_id"
+                    optionLabel="name"
+                    optionValue="id"
+                    class="w-full"
+                    [showClear]="true"
+                    placeholder="Seleccione una categoria"
+                    [filter]="true"
+                    [appendTo]="'body'"
+                >
+                </p-select>
+                @if (isValidField('category_id')) {
+                    <small class="text-red-500">{{ getErrors('category_id') }}</small>
+                }
+            </div>
+            <div>
+                <label for="code" class="block font-bold mb-2">Código del producto <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="code" formControlName="code" placeholder="Ingrese el código del producto" required fluid />
+                @if (isValidField('code')) {
+                    <small class="text-red-500">{{ getErrors('code') }}</small>
+                }
+            </div>
+            <div>
+                <label for="count" class="block font-bold mb-2">Cantidad <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="count" formControlName="count" placeholder="Ingrese cantidad" required fluid />
+                @if (isValidField('count')) {
+                    <small class="text-red-500">{{ getErrors('count') }}</small>
+                }
+            </div>
+            <div>
+                <label for="price" class="block font-bold mb-2">Precio <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="price" formControlName="price" placeholder="Ingrese el precio" required fluid />
+                @if (isValidField('price')) {
+                    <small class="text-red-500">{{ getErrors('price') }}</small>
+                }
+            </div>
+            <div>
+                <label for="total" class="block font-bold mb-2">Total <span class="text-red-500">*</span></label>
+                <input type="text" pInputText id="total" formControlName="total" placeholder="Total" required fluid readonly="true" />
+                @if (isValidField('total')) {
+                    <small class="text-red-500">{{ getErrors('total') }}</small>
+                }
+            </div>
+            <div>
+                <label for="date" class="block font-bold mb-2">Fecha <span class="text-red-500">*</span></label>
+                <p-datepicker [iconDisplay]="'input'" [showIcon]="true" inputId="icondisplay" styleClass="w-full" appendTo="body"/>
+                @if (isValidField('date')) {
+                    <small class="text-red-500">{{ getErrors('date') }}</small>
+                }
+            </div>
+        </div>
+    </ng-template>
+    <ng-template #footer>
+        <p-button label="Cancelar" icon="pi pi-times" (onClick)="hideDialog();" />
+        <p-button label="Guardar" icon="pi pi-check" (onClick)="savePurchase();"/>
+    </ng-template>
+    </p-dialog>
+</form>
